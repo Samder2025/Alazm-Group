@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>شركة العزم للخدمات العامة | تعقيب في جميع مدن السعودية</title>
+  <meta name="description" content="شركة العزم - تعقيب في جميع مدن السعودية. خدمات جوازات، تراخيص، توثيق، تأسيس شركات. نعمل على جميع المنصات الحكومية.">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Tajawal', sans-serif; background: #f6f8fb; color: #1d2b3a; line-height: 1.6; }
+    .container { max-width: 1200px; margin: auto; padding: 0 20px; }
+    nav { background: #0b1b2b; color: white; position: sticky; top:0; z-index:100; padding: 15px 0; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .logo h1 { color: #f5c542; font-size: 1.8rem; }
+    .nav-links a { color: white; margin: 0 12px; text-decoration: none; font-weight: 700; }
+    .nav-links a:hover { color: #f5c542; }
+    .hero { background: linear-gradient(135deg,#0b1b2b,#1a3550); color: white; padding: 60px 0; text-align: center; }
+    .btn, button { background: #f5c542; border: none; padding: 10px 20px; border-radius: 40px; font-weight: bold; cursor: pointer; transition: 0.2s; font-family: inherit; }
+    .btn-wa { background: #25D366; color: white; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-wa:hover { background: #128C7E; }
+    .section { padding: 60px 0; }
+    .section-title { text-align: center; font-size: 2rem; margin-bottom: 40px; font-weight: 900; }
+    .services-grid, .platforms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 25px; }
+    .service-card, .platform-card { background: white; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s; }
+    .service-card:hover, .platform-card:hover { transform: translateY(-5px); background: #fef7e0; }
+    .service-card i, .platform-card i { font-size: 2.5rem; color: #f5c542; margin-bottom: 15px; display: inline-block; }
+    .platform-card i { font-size: 2.8rem; }
+    .platform-card h3 { font-size: 1.4rem; margin: 10px 0; }
+    .platform-card p { color: #6b7c93; font-size: 0.9rem; }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 25px; }
+    .blog-card { background: white; border-radius: 20px; overflow: hidden; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.05); }
+    .admin-panel { position: fixed; bottom: 20px; right: 20px; background: #0b1b2b; color: #f5c542; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 99; font-size: 24px; }
+    .whatsapp-float { position: fixed; bottom: 20px; left: 20px; background: #25D366; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; cursor: pointer; z-index: 99; }
+    .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; }
+    .modal-content { background: white; max-width: 550px; width: 90%; border-radius: 28px; padding: 25px; text-align: center; max-height: 90vh; overflow-y: auto; }
+    .close-modal { float: left; font-size: 28px; cursor: pointer; }
+    input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 30px; border: 1px solid #ccc; font-family: inherit; }
+    .form-row { margin-bottom: 15px; text-align: right; }
+    label { font-weight: bold; display: block; margin-bottom: 5px; }
+    .hidden-field { display: none; }
+    @media (max-width:768px){ .navbar{ flex-direction:column; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container navbar">
+    <div class="logo"><h1>شركة العزم</h1><p>تعقيب في جميع مدن السعودية</p></div>
+    <div class="nav-links">
+      <a href="#" data-nav="home">الرئيسية</a>
+      <a href="#" data-nav="services">الخدمات</a>
+      <a href="#" data-nav="platforms">المنصات الحكومية</a>
+      <a href="#" data-nav="blog">المدونة</a>
+      <a href="#" data-nav="contact">اتصل بنا</a>
+    </div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer style="background:#0b1b2b; color:#ccc; text-align:center; padding:30px; margin-top:40px;">
+  <p>© 2026 شركة العزم للخدمات العامة - تعقيب معتمد على جميع المنصات الحكومية السعودية</p>
+</footer>
+
+<div class="whatsapp-float" id="whatsappFloat"><i class="fab fa-whatsapp"></i></div>
+<div class="admin-panel" id="adminIcon"><i class="fas fa-cog"></i></div>
+
+<!-- مودال واتساب الموحد مع خيار الإدخال اليدوي -->
+<div id="waModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeWaModal">&times;</span>
+    <h3><i class="fab fa-whatsapp"></i> تواصل مع شركة العزم</h3>
+    <p>اختر المدينة والخدمة (يمكنك إدخال بياناتك يدوياً إذا لم توجد بالقائمة)</p>
+    <form id="waForm">
+      <div class="form-row">
+        <label>📍 المدينة</label>
+        <select id="waCitySelect">
+          <option value="">-- اختر المدينة --</option>
+          <option value="الرياض">الرياض</option><option value="جدة">جدة</option><option value="مكة المكرمة">مكة المكرمة</option>
+          <option value="المدينة المنورة">المدينة المنورة</option><option value="الدمام">الدمام</option><option value="الخبر">الخبر</option>
+          <option value="الطائف">الطائف</option><option value="أبها">أبها</option><option value="تبوك">تبوك</option>
+          <option value="بريدة">بريدة (القصيم)</option><option value="جازان">جازان</option><option value="نجران">نجران</option>
+          <option value="حائل">حائل</option><option value="الجبيل">الجبيل</option><option value="ينبع">ينبع</option>
+          <option value="الخرج">الخرج</option><option value="خميس مشيط">خميس مشيط</option><option value="عرعر">عرعر</option>
+          <option value="other">أخرى (أدخل يدوياً)</option>
+        </select>
+        <input type="text" id="waCityManual" placeholder="اكتب اسم المدينة" class="hidden-field">
+      </div>
+      <div class="form-row">
+        <label>🔧 نوع الخدمة</label>
+        <select id="waServiceSelect">
+          <option value="">-- اختر الخدمة --</option>
+          <option value="تجديد إقامة / جوازات">تجديد إقامة / جوازات</option>
+          <option value="إصدار جواز سفر">إصدار جواز سفر</option>
+          <option value="نقل كفالة">نقل كفالة</option>
+          <option value="إنهاء مخالفات إقامة">إنهاء مخالفات إقامة</option>
+          <option value="تأشيرة خروج وعودة">تأشيرة خروج وعودة</option>
+          <option value="رخصة بلدية">رخصة بلدية</option>
+          <option value="رخصة مهنية">رخصة مهنية</option>
+          <option value="ترخيص محل تجاري">ترخيص محل تجاري</option>
+          <option value="توثيق عقود">توثيق عقود</option>
+          <option value="وكالات شرعية">وكالات شرعية</option>
+          <option value="صكوك عقارية">صكوك عقارية</option>
+          <option value="تأسيس مؤسسة فردية">تأسيس مؤسسة فردية</option>
+          <option value="تأسيس شركة ذات مسؤولية محدودة">تأسيس شركة ذات مسؤولية محدودة</option>
+          <option value="إضافة أنشطة للسجل التجاري">إضافة أنشطة للسجل التجاري</option>
+          <option value="other">أخرى (أدخل يدوياً)</option>
+        </select>
+        <input type="text" id="waServiceManual" placeholder="اكتب الخدمة المطلوبة" class="hidden-field">
+      </div>
+      <div class="form-row">
+        <label>👤 الاسم الكامل (اختياري)</label>
+        <input type="text" id="waName" placeholder="مثال: أحمد محمد">
+      </div>
+      <div class="form-row">
+        <label>📱 رقم الجوال (اختياري)</label>
+        <input type="tel" id="waPhone" placeholder="05xxxxxxxx">
+      </div>
+      <div class="form-row">
+        <label>📝 تفاصيل إضافية (اختياري)</label>
+        <textarea id="waDetails" rows="3" placeholder="مثال: أحتاج معقب في المدينة المحددة لإنهاء معاملة بسرعة"></textarea>
+      </div>
+      <button type="submit" class="btn btn-wa" style="width:100%; justify-content:center;"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+    </form>
+  </div>
+</div>
+
+<!-- مودال المشرف (لإدارة المقالات) -->
+<div id="adminModal" class="modal">
+  <div class="modal-content"><span class="close-modal" id="closeAdminModal">&times;</span><h3>لوحة المشرف</h3><input type="password" id="adminPass" placeholder="كلمة المرور"><button id="adminLoginBtn">دخول</button><div id="adminDashboard" style="display:none;"></div></div>
+</div>
+
+<script>
+  // ---------- بيانات المقالات ----------
+  let articles = [];
+  function loadArticles() {
+    let stored = localStorage.getItem("alazm_articles");
+    if(stored) articles = JSON.parse(stored);
+    else {
+      articles = [
+        { id: "art1", title: "كيف تختار معقب في الرياض؟", preview: "دليل شامل لاختيار أفضل مكتب تعقيب.", content: "<p>نصائح مهمة...</p>", comments: [], commentsEnabled: true, createdAt: Date.now() },
+        { id: "art2", title: "إجراءات الجوازات في السعودية", preview: "كل ما تحتاج معرفته عن تجديد الإقامات.", content: "<p>تفاصيل الجوازات...</p>", comments: [], commentsEnabled: true, createdAt: Date.now() },
+        { id: "art3", title: "طريقة تأسيس شركة", preview: "خطوات إنشاء شركة تجارية.", content: "<p>شرح التأسيس...</p>", comments: [], commentsEnabled: true, createdAt: Date.now() }
+      ];
+      saveArticles();
+    }
+  }
+  function saveArticles() { localStorage.setItem("alazm_articles", JSON.stringify(articles)); }
+
+  // ---------- المنصات الحكومية (بدون روابط) ----------
+  const governmentPlatforms = [
+    { name: "منصة أبشر", icon: "fa-id-card", description: "خدمات وزارة الداخلية: الجوازات، الأحوال المدنية، المرور، الأمن العام." },
+    { name: "منصة بلدي", icon: "fa-building", description: "خدمات البلديات: رخص البناء، المحلات، النظافة، وتحسين المشهد الحضري." },
+    { name: "منصة قوى", icon: "fa-briefcase", description: "خدمات وزارة الموارد البشرية والتنمية الاجتماعية: توظيف، تأشيرات، علاقات عمالية." },
+    { name: "منصة نجيز (وزارة العدل)", icon: "fa-gavel", description: "الخدمات العدلية: التوثيق، الصكوك، الوكالات، والتنفيذ." },
+    { name: "منصة إيجار", icon: "fa-file-signature", description: "توثيق عقود الإيجار السكني والتجاري إلكترونياً." },
+    { name: "منصة استئجار", icon: "fa-truck", description: "خدمات تأجير السيارات والمعدات الثقيلة." },
+    { name: "بوابة نافذة", icon: "fa-chart-line", description: "الخدمات الإحصائية والبيانات الوطنية." },
+    { name: "منصة بيانات (الهيئة العامة للإحصاء)", icon: "fa-chart-bar", description: "الإحصاءات والبيانات الرسمية." },
+    { name: "منصة تراخيص", icon: "fa-certificate", description: "التراخيص المهنية والتجارية." }
+  ];
+
+  // ---------- مودال الواتساب مع خيار الإدخال اليدوي ----------
+  const waModal = document.getElementById("waModal");
+  const closeWa = document.getElementById("closeWaModal");
+  const waForm = document.getElementById("waForm");
+  const companyNumber = "966572664679";
+
+  const citySelect = document.getElementById("waCitySelect");
+  const cityManual = document.getElementById("waCityManual");
+  const serviceSelect = document.getElementById("waServiceSelect");
+  const serviceManual = document.getElementById("waServiceManual");
+
+  citySelect.addEventListener("change", () => {
+    if(citySelect.value === "other") {
+      cityManual.classList.remove("hidden-field");
+    } else {
+      cityManual.classList.add("hidden-field");
+      cityManual.value = "";
+    }
+  });
+  serviceSelect.addEventListener("change", () => {
+    if(serviceSelect.value === "other") {
+      serviceManual.classList.remove("hidden-field");
+    } else {
+      serviceManual.classList.add("hidden-field");
+      serviceManual.value = "";
+    }
+  });
+
+  function openWAModal(initialCity = "", initialService = "") {
+    citySelect.value = "";
+    cityManual.value = "";
+    serviceSelect.value = "";
+    serviceManual.value = "";
+    document.getElementById("waName").value = "";
+    document.getElementById("waPhone").value = "";
+    document.getElementById("waDetails").value = "";
+    cityManual.classList.add("hidden-field");
+    serviceManual.classList.add("hidden-field");
+    
+    if(initialCity) {
+      let found = false;
+      for(let opt of citySelect.options) {
+        if(opt.value === initialCity) { citySelect.value = initialCity; found = true; break; }
+      }
+      if(!found) {
+        citySelect.value = "other";
+        cityManual.value = initialCity;
+        cityManual.classList.remove("hidden-field");
+      }
+    }
+    if(initialService) {
+      let found = false;
+      for(let opt of serviceSelect.options) {
+        if(opt.value === initialService) { serviceSelect.value = initialService; found = true; break; }
+      }
+      if(!found) {
+        serviceSelect.value = "other";
+        serviceManual.value = initialService;
+        serviceManual.classList.remove("hidden-field");
+      }
+    }
+    waModal.style.display = "flex";
+  }
+
+  closeWa.onclick = () => waModal.style.display = "none";
+  window.onclick = (e) => { if(e.target === waModal) waModal.style.display = "none"; };
+
+  waForm.onsubmit = (e) => {
+    e.preventDefault();
+    let city = citySelect.value === "other" ? cityManual.value.trim() : citySelect.value;
+    let service = serviceSelect.value === "other" ? serviceManual.value.trim() : serviceSelect.value;
+    let name = document.getElementById("waName").value.trim();
+    let phone = document.getElementById("waPhone").value.trim();
+    let details = document.getElementById("waDetails").value.trim();
+
+    let messageParts = [];
+    if(city) messageParts.push(`📍 *المدينة:* ${encodeURIComponent(city)}`);
+    if(service) messageParts.push(`🔧 *الخدمة:* ${encodeURIComponent(service)}`);
+    if(name) messageParts.push(`👤 *الاسم:* ${encodeURIComponent(name)}`);
+    if(phone) messageParts.push(`📱 *الجوال:* ${encodeURIComponent(phone)}`);
+    if(details) messageParts.push(`📝 *التفاصيل:* ${encodeURIComponent(details)}`);
+    if(messageParts.length === 0) messageParts.push(`يرجى الرد على هذا الطلب`);
+    
+    let message = `🌍 *طلب خدمة تعقيب من شركة العزم*%0A%0A` + messageParts.join("%0A") + `%0A%0A✨ *يرجى التواصل معي في أقرب وقت*`;
+    let waLink = `https://wa.me/${companyNumber}?text=${message}`;
+    window.open(waLink, "_blank");
+    waModal.style.display = "none";
+  };
+
+  function bindWhatsappTriggers() {
+    document.getElementById("whatsappFloat")?.addEventListener("click", () => openWAModal());
+    document.querySelectorAll("[data-wa-city]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        let city = el.getAttribute("data-wa-city");
+        let service = el.getAttribute("data-wa-service") || "";
+        openWAModal(city, service);
+      });
+    });
+  }
+
+  // ---------- عرض الصفحات ----------
+  let currentPage = "home";
+  function render() {
+    const app = document.getElementById("app");
+    if(currentPage === "home") renderHome(app);
+    else if(currentPage === "services") renderServicesPage(app);
+    else if(currentPage === "platforms") renderPlatformsPage(app);
+    else if(currentPage.startsWith("service_")) renderServiceDetail(app, currentPage.split("_")[1]);
+    else if(currentPage === "blog") renderBlogList(app);
+    else if(currentPage.startsWith("article_")) renderArticle(app, currentPage.split("_")[1]);
+    else if(currentPage === "contact") renderContact(app);
+    else renderHome(app);
+    attachDynamicWaTriggers();
+  }
+
+  function renderHome(container) {
+    container.innerHTML = `
+      <section class="hero"><div class="container"><h1>شركة تعقيب وخدمات حكومية في جميع مدن السعودية</h1><p>نعمل على جميع المنصات الحكومية: أبشر، بلدي، قوى، نجيز، وغيرها</p><button class="btn btn-wa" id="heroWaBtn"><i class="fab fa-whatsapp"></i> طلب خدمة الآن</button></div></section>
+      <section class="container section"><h2 class="section-title">أهم المدن</h2><div class="services-grid" id="citiesGridHome"></div></section>
+      <section class="container section"><h2 class="section-title">خدماتنا الرئيسية</h2><div class="services-grid" id="mainServicesGrid"></div></section>
+      <section class="container section"><h2 class="section-title">أبرز المنصات الحكومية</h2><div class="platforms-grid" id="platformsGridHome"></div></section>
+      <section class="container section"><h2 class="section-title">آخر المقالات</h2><div class="blog-grid" id="homeBlogGrid"></div></section>
+    `;
+    // المدن
+    const cities = ["الرياض","جدة","مكة","المدينة","الدمام","الخبر","الطائف","أبها","تبوك","بريدة","جازان","نجران"];
+    const citiesDiv = document.getElementById("citiesGridHome");
+    cities.forEach(city => {
+      let card = document.createElement("div"); card.className = "service-card";
+      card.innerHTML = `<i class="fa-solid fa-city"></i><h3>تعقيب ${city}</h3><p>خدمات سريعة في ${city}</p>`;
+      card.setAttribute("data-wa-city", city);
+      card.style.cursor = "pointer";
+      card.addEventListener("click", () => openWAModal(city, ""));
+      citiesDiv.appendChild(card);
+    });
+    // الخدمات الرئيسية
+    const servicesMain = [
+      { key: "passport", name: "الجوازات والإقامات", icon: "fa-passport" },
+      { key: "licenses", name: "التراخيص", icon: "fa-building" },
+      { key: "notary", name: "التوثيق والعدل", icon: "fa-file-contract" },
+      { key: "company", name: "تأسيس الشركات", icon: "fa-city" }
+    ];
+    const servGrid = document.getElementById("mainServicesGrid");
+    servicesMain.forEach(s => {
+      let card = document.createElement("div"); card.className = "service-card";
+      card.innerHTML = `<i class="fa-solid ${s.icon}"></i><h3>${s.name}</h3><p>اضغط للتفاصيل</p>`;
+      card.onclick = () => { currentPage = `service_${s.key}`; history.pushState({},"",`#service/${s.key}`); render(); };
+      servGrid.appendChild(card);
+    });
+    // عرض 3 منصات حكومية في الرئيسية (بدون روابط)
+    const platformsDiv = document.getElementById("platformsGridHome");
+    governmentPlatforms.slice(0,3).forEach(plat => {
+      let card = document.createElement("div"); card.className = "platform-card";
+      card.innerHTML = `<i class="fa-solid ${plat.icon}"></i><h3>${plat.name}</h3><p>${plat.description}</p>`;
+      platformsDiv.appendChild(card);
+    });
+    // المقالات
+    const blogGrid = document.getElementById("homeBlogGrid");
+    articles.slice(0,3).forEach(art => {
+      let card = document.createElement("div"); card.className = "blog-card";
+      card.innerHTML = `<div style="padding:15px;"><h3>${art.title}</h3><p>${art.preview}</p></div>`;
+      card.onclick = () => { currentPage = `article_${art.id}`; history.pushState({},"",`#article/${art.id}`); render(); };
+      blogGrid.appendChild(card);
+    });
+    document.getElementById("heroWaBtn")?.addEventListener("click", () => openWAModal());
+  }
+
+  function renderPlatformsPage(container) {
+    container.innerHTML = `<div class="container section"><h2 class="section-title">جميع المنصات الحكومية التي نعمل عليها</h2><div class="platforms-grid" id="allPlatformsGrid"></div></div>`;
+    const grid = document.getElementById("allPlatformsGrid");
+    governmentPlatforms.forEach(plat => {
+      let card = document.createElement("div"); card.className = "platform-card";
+      card.innerHTML = `<i class="fa-solid ${plat.icon}"></i><h3>${plat.name}</h3><p>${plat.description}</p>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderServicesPage(container) {
+    container.innerHTML = `<div class="container section"><h2 class="section-title">جميع الخدمات التفصيلية</h2><div class="services-grid" id="allServicesGrid"></div></div>`;
+    const servicesList = [
+      { key: "passport", name: "الجوازات والإقامات", icon: "fa-passport", desc: "تجديد، إصدار، نقل كفالة" },
+      { key: "licenses", name: "التراخيص البلدية والتجارية", icon: "fa-building", desc: "رخص بلدية، مهنية، كروت تشغيل" },
+      { key: "notary", name: "التوثيق والعدل", icon: "fa-file-contract", desc: "عقود، وكالات، صكوك" },
+      { key: "company", name: "تأسيس الشركات", icon: "fa-city", desc: "مؤسسات، شركات ذ.م.م، مساهمة" }
+    ];
+    const grid = document.getElementById("allServicesGrid");
+    servicesList.forEach(s => {
+      let card = document.createElement("div"); card.className = "service-card";
+      card.innerHTML = `<i class="fa-solid ${s.icon}"></i><h3>${s.name}</h3><p>${s.desc}</p>`;
+      card.onclick = () => { currentPage = `service_${s.key}`; history.pushState({},"",`#service/${s.key}`); render(); };
+      grid.appendChild(card);
+    });
+  }
+
+  function renderServiceDetail(container, serviceKey) {
+    const servicesMap = {
+      passport: { name: "الجوازات والإقامات", subs: ["تجديد إقامة","إصدار جواز سفر","نقل كفالة","إنهاء مخالفات","تأشيرة خروج وعودة","تعديل مهنة"] },
+      licenses: { name: "التراخيص", subs: ["رخصة بلدية","رخصة مهنية","كارت تشغيل","ترخيص محل تجاري","تجديد التراخيص"] },
+      notary: { name: "التوثيق والعدل", subs: ["توثيق عقود إيجار","وكالات شرعية","صكوك عقارية","فسخ نكاح","تسجيل مواليد"] },
+      company: { name: "تأسيس الشركات", subs: ["مؤسسة فردية","شركة ذات مسؤولية محدودة","شركة مساهمة","إضافة أنشطة","شهادة غرفة تجارية"] }
+    };
+    let info = servicesMap[serviceKey];
+    if(!info) { renderHome(container); return; }
+    container.innerHTML = `
+      <div class="container section">
+        <h1 class="section-title">${info.name}</h1>
+        <div class="subservices-grid" id="subServicesGrid"></div>
+        <button class="btn" id="backServicesBtn">← العودة للخدمات</button>
+      </div>
+    `;
+    const subGrid = document.getElementById("subServicesGrid");
+    info.subs.forEach(sub => {
+      let card = document.createElement("div"); card.className = "subservice-card";
+      card.innerHTML = `<i class="fa-solid fa-check-circle"></i><h3>${sub}</h3><button class="btn btn-wa subWaBtn" style="margin-top:10px;"><i class="fab fa-whatsapp"></i> طلب هذه الخدمة</button>`;
+      let waBtn = card.querySelector(".subWaBtn");
+      waBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openWAModal("", sub);
+      });
+      subGrid.appendChild(card);
+    });
+    document.getElementById("backServicesBtn").onclick = () => { currentPage = "services"; history.pushState({},"","#services"); render(); };
+  }
+
+  function renderBlogList(container) {
+    container.innerHTML = `<div class="container section"><h2 class="section-title">المدونة</h2><div class="blog-grid" id="allBlogGrid"></div></div>`;
+    const grid = document.getElementById("allBlogGrid");
+    articles.forEach(art => {
+      let card = document.createElement("div"); card.className = "blog-card";
+      card.innerHTML = `<div style="padding:15px;"><h3>${art.title}</h3><p>${art.preview}</p></div>`;
+      card.onclick = () => { currentPage = `article_${art.id}`; history.pushState({},"",`#article/${art.id}`); render(); };
+      grid.appendChild(card);
+    });
+  }
+
+  function renderArticle(container, articleId) {
+    const art = articles.find(a=>a.id===articleId);
+    if(!art) { renderHome(container); return; }
+    container.innerHTML = `
+      <div class="container section">
+        <div class="article-full"><h1>${art.title}</h1><div>${art.content}</div>
+        <div class="comment-section"><h3>تعليقات</h3><div id="commentsList"></div></div>
+        </div>
+        <button class="btn" id="backHomeBtn">← الرئيسية</button>
+      </div>
+    `;
+    const commentsDiv = document.getElementById("commentsList");
+    commentsDiv.innerHTML = (art.comments||[]).map(c=>`<div class="comment"><strong>${c.email}</strong><p>${c.text}</p></div>`).join('');
+    document.getElementById("backHomeBtn").onclick = () => { currentPage = "home"; history.pushState({},"","#"); render(); };
+  }
+
+  function renderContact(container) {
+    container.innerHTML = `<div class="container section"><div style="max-width:500px; margin:auto; background:white; border-radius:28px; padding:30px; text-align:center;"><h3>تواصل مع شركة العزم</h3><p>📞 +966572664679</p><p>✉️ info@alazm.sa</p><button class="btn btn-wa" id="contactWaBtn"><i class="fab fa-whatsapp"></i> واتساب</button></div></div>`;
+    document.getElementById("contactWaBtn")?.addEventListener("click", () => openWAModal());
+  }
+
+  function attachDynamicWaTriggers() {
+    document.querySelectorAll(".subWaBtn").forEach(btn => {
+      if(!btn.hasAttribute("data-listener")) {
+        btn.setAttribute("data-listener", "true");
+      }
+    });
+  }
+
+  // التنقل
+  function setupNav() {
+    document.querySelectorAll("[data-nav]").forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        let page = link.dataset.nav;
+        if(page==="home") { currentPage="home"; history.pushState({},"","#"); render(); }
+        else if(page==="services") { currentPage="services"; history.pushState({},"","#services"); render(); }
+        else if(page==="platforms") { currentPage="platforms"; history.pushState({},"","#platforms"); render(); }
+        else if(page==="blog") { currentPage="blog"; history.pushState({},"","#blog"); render(); }
+        else if(page==="contact") { currentPage="contact"; history.pushState({},"","#contact"); render(); }
+      });
+    });
+    window.addEventListener("popstate", () => {
+      let hash = window.location.hash.slice(1);
+      if(hash.startsWith("service/")) currentPage = `service_${hash.split("/")[1]}`;
+      else if(hash.startsWith("article/")) currentPage = `article_${hash.split("/")[1]}`;
+      else if(hash==="services") currentPage="services";
+      else if(hash==="platforms") currentPage="platforms";
+      else if(hash==="blog") currentPage="blog";
+      else if(hash==="contact") currentPage="contact";
+      else currentPage="home";
+      render();
+    });
+  }
+
+  // لوحة المشرف (بسيطة)
+  const adminModal = document.getElementById("adminModal");
+  document.getElementById("adminIcon")?.addEventListener("click", ()=>adminModal.style.display="flex");
+  document.getElementById("closeAdminModal")?.addEventListener("click", ()=>adminModal.style.display="none");
+  document.getElementById("adminLoginBtn")?.addEventListener("click", () => {
+    if(document.getElementById("adminPass").value === "admin123") {
+      document.getElementById("adminDashboard").style.display = "block";
+      renderAdminDashboard();
+    } else alert("كلمة مرور خاطئة");
+  });
+  function renderAdminDashboard() {
+    let dash = document.getElementById("adminDashboard");
+    dash.innerHTML = `<h4>إدارة المقالات</h4><button id="newArticleBtn">+ إضافة مقال</button><div id="adminArticlesList"></div>`;
+    let listDiv = document.getElementById("adminArticlesList");
+    listDiv.innerHTML = articles.map(art => `<div><strong>${art.title}</strong> <button class="delArtBtn" data-id="${art.id}">حذف</button></div>`).join('');
+    document.querySelectorAll(".delArtBtn").forEach(btn => {
+      btn.onclick = () => { if(confirm("حذف؟")) { articles = articles.filter(a=>a.id!==btn.dataset.id); saveArticles(); renderAdminDashboard(); render(); } };
+    });
+    document.getElementById("newArticleBtn").onclick = () => {
+      let title = prompt("العنوان");
+      if(title) { articles.push({ id:"art"+Date.now(), title, preview:title, content:"<p>محتوى جديد</p>", comments:[], commentsEnabled:true, createdAt:Date.now() }); saveArticles(); renderAdminDashboard(); render(); }
+    };
+  }
+
+  loadArticles();
+  setupNav();
+  render();
+  bindWhatsappTriggers();
+</script>
+</body>
+</html>
